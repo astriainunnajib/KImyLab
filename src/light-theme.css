@@ -122,10 +122,8 @@
       top: -210px;
       height: 490px;
       background:
-        radial-gradient(ellipse 27% 35% at 50% 53%, #b59aea82, transparent 100%),
-        radial-gradient(ellipse 36% 31% at 32% 55%, #efbd9982, transparent 100%),
-        radial-gradient(ellipse 34% 34% at 69% 57%, #f2d1b779, transparent 100%),
-        radial-gradient(ellipse 39% 35% at 61% 44%, #d0c3f571, transparent 100%);
+        radial-gradient(ellipse 39% 38% at 36% 54%, #9d8df1a6, transparent 100%),
+        radial-gradient(ellipse 40% 36% at 66% 53%, #38e8ff8c, transparent 100%);
       filter: blur(48px);
     }
 
