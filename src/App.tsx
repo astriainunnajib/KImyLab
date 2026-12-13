@@ -180,8 +180,20 @@ const pageTitles: Record<Page, string> = {
 function Brand() {
   return (
     <a className="brand" href="#beranda" aria-label="KimyLab, beranda">
-      <img src="/kimylab-mascot.webp" className="brand-mascot" alt="" width="35" height="46" />
-      <img src="/kimylab-wordmark.webp" className="brand-wordmark" alt="" width="103" height="25" />
+      <img
+        src="/assets/aistudio/KimiLab_mascot_acf1ec3c.webp"
+        className="brand-mascot"
+        alt=""
+        width="36"
+        height="44"
+      />
+      <img
+        src="/assets/aistudio/KimyLab_font_74905554.webp"
+        className="brand-wordmark"
+        alt=""
+        width="108"
+        height="30"
+      />
     </a>
   );
 }
@@ -879,7 +891,13 @@ export default function App() {
                 Buka Lab Virtual Sekarang <Icon name="arrow" size={18} />
               </button>
             </div>
-            <img src="/kimylab-mascot.webp" alt="" loading="lazy" width="192" height="270" />
+            <img
+              src="/assets/aistudio/KimiLab_mascot_acf1ec3c.webp"
+              alt=""
+              loading="lazy"
+              width="200"
+              height="267"
+            />
           </div>
         </section>
       </main>

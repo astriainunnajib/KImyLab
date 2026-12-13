@@ -95,14 +95,17 @@
   width: max-content;
 }
 .brand-mascot {
-  width: 32px;
-  height: 43px;
-  object-fit: contain;
+  width: 36px;
+  height: 44px;
+  object-fit: cover;
+  object-position: 48% center;
   filter: drop-shadow(0 0 8px #38e8ff42);
 }
 .brand-wordmark {
-  width: 101px;
-  height: auto;
+  width: 108px;
+  height: 30px;
+  object-fit: cover;
+  object-position: center 52%;
 }
 .main-nav {
   display: flex;
@@ -1544,8 +1547,11 @@
   font-size: 13px;
 }
 .bottom-card > img {
-  width: clamp(100px, 13vw, 175px);
+  width: clamp(120px, 15vw, 200px);
+  aspect-ratio: 3 / 4;
   height: auto;
+  object-fit: cover;
+  object-position: 48% 35%;
   justify-self: center;
   filter: drop-shadow(0 0 36px #46bdff4d);
 }
@@ -2175,11 +2181,12 @@ body:has(.dialog[open]) {
     right: 13px;
   }
   .brand-mascot {
-    width: 25px;
-    height: 35px;
+    width: 28px;
+    height: 36px;
   }
   .brand-wordmark {
     width: 86px;
+    height: 24px;
   }
   .nav-actions {
     gap: 7px;
