@@ -1,1 +1,10 @@
-{}
+{
+  "description": "Platform laboratorium kimia virtual untuk pelajar dan guru Indonesia, dengan simulasi reaksi interaktif yang aman serta alat belajar untuk memahami konsep kimia.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
