@@ -1474,6 +1474,9 @@
 .feature-card.tone-1 {
   --tone: #a69bfc;
 }
+.feature-card:only-of-type {
+  grid-column: 2 / -1;
+}
 .feature-card.tone-2 {
   --tone: #88b9ff;
 }
@@ -1873,6 +1876,31 @@ body:has(.dialog[open]) {
 .lab-dialog .dialog-inner {
   padding: 20px;
 }
+.particle-embed {
+  display: grid;
+  gap: 10px;
+  margin-top: 12px;
+}
+.particle-embed iframe {
+  display: block;
+  width: 100%;
+  height: clamp(510px, 75dvh, 780px);
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: #080b13;
+}
+.particle-embed a {
+  display: inline-flex;
+  justify-self: end;
+  align-items: center;
+  gap: 6px;
+  color: var(--cyan);
+  font-size: 12px;
+  font-weight: 700;
+}
+.particle-embed a:hover {
+  text-decoration: underline;
+}
 .full-presets {
   display: flex;
   flex-wrap: wrap;
@@ -2039,6 +2067,9 @@ body:has(.dialog[open]) {
   }
   .row-description p {
     max-width: none;
+  }
+  .feature-card:only-of-type {
+    grid-column: 1 / -1;
   }
 }
 

@@ -34,6 +34,15 @@ const topics: { label: string; icon: IconName; page: Page; experiment?: number }
 
 type Feature = { title: string; description: string; icon: IconName; page: Page };
 
+const particleUrl = `${import.meta.env.BASE_URL}bola-partikel.html`;
+const particleFeature: Feature = {
+  title: "Bola Partikel 3D",
+  description:
+    "Kendalikan 3.000 partikel dengan gerakan tangan, dari putaran hingga ledakan cahaya.",
+  icon: "particles",
+  page: "partikel",
+};
+
 const rows: { title: string; description: string; features: Feature[] }[] = [
   {
     title: "Eksplorasi Laboratorium",
@@ -109,6 +118,11 @@ const rows: { title: string; description: string; features: Feature[] }[] = [
       },
     ],
   },
+  {
+    title: "Studio Gestur",
+    description: "Eksplorasi gerak, skala, dan warna dalam ruang visual tiga dimensi.",
+    features: [particleFeature],
+  },
 ];
 
 const footerColumns: { title: string; links: { label: string; page: Page }[] }[] = [
@@ -147,6 +161,7 @@ const footerColumns: { title: string; links: { label: string; page: Page }[] }[]
 
 const pageTitles: Record<Page, string> = {
   beranda: "Panduan Praktikum",
+  partikel: "Studio Gestur KimyLab",
   modul: "Pilih Modul Lab",
   reagen: "Rak Reagen",
   alat: "Alat Laboratorium",
@@ -641,6 +656,9 @@ export default function App() {
                 </li>
               ))}
             </ul>
+            <button className="button button-secondary" onClick={() => openPage("partikel")}>
+              <Icon name="particles" /> {particleFeature.title} <Icon name="arrow" size={16} />
+            </button>
             <p>
               <strong>Direncanakan</strong>
             </p>
@@ -813,7 +831,7 @@ export default function App() {
                 </h2>
               </div>
               <button className="text-button" onClick={() => openPage("fitur")}>
-                Lihat semua 24 fitur lab <Icon name="arrow" size={17} />
+                Lihat semua 25 fitur lab <Icon name="arrow" size={17} />
               </button>
             </div>
             <div className="feature-rows">
@@ -923,8 +941,22 @@ export default function App() {
         </Modal>
       )}
       {page && (
-        <Modal key={page} title={pageTitles[page]} close={() => setPage(null)}>
-          <div className="dialog-content">{pageContent(page)}</div>
+        <Modal
+          key={page}
+          title={pageTitles[page]}
+          full={page === "partikel"}
+          close={() => setPage(null)}
+        >
+          {page === "partikel" ? (
+            <div className="particle-embed">
+              <iframe src={particleUrl} title={particleFeature.title} allow="camera" />
+              <a href={particleUrl} target="_blank" rel="noopener noreferrer">
+                Buka Bola Partikel 3D di tab baru <Icon name="diagonal" size={15} />
+              </a>
+            </div>
+          ) : (
+            <div className="dialog-content">{pageContent(page)}</div>
+          )}
         </Modal>
       )}
     </>

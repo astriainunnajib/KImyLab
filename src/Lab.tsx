@@ -10,7 +10,7 @@ import {
 import Flask from "./Flask";
 import Icon, { type IconName } from "./Icon";
 
-export type LabPage = "beranda" | "modul" | "reagen" | "alat" | "riwayat" | "keamanan";
+export type LabPage = "beranda" | "modul" | "reagen" | "alat" | "partikel" | "riwayat" | "keamanan";
 type Record = {
   title: string;
   equation: string;
@@ -290,6 +290,7 @@ const sideLinks: { page: LabPage; label: string; icon: IconName }[] = [
   { page: "modul", label: "Eksperimen", icon: "flask" },
   { page: "reagen", label: "Rak Reagen", icon: "bottle" },
   { page: "alat", label: "Alat Lab", icon: "tool" },
+  { page: "partikel", label: "Bola Partikel 3D", icon: "particles" },
   { page: "riwayat", label: "Riwayat", icon: "history" },
   { page: "keamanan", label: "Keamanan", icon: "shield" },
 ];

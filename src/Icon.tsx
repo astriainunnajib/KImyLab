@@ -32,6 +32,8 @@ const shapes = {
   book: "M12 6c-2-2-5-3-9-2v14c4-1 7 0 9 2 2-2 5-3 9-2V4c-4-1-7 0-9 2Zm0 0v14",
   sliders: "M4 6h16M4 12h16M4 18h16M9 4v4m6 2v4m-5 2v4",
   info: "M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0Zm-10-1v6m0-10h.01",
+  particles:
+    "M12 2v.01M20 6v.01M22 14v.01M17 21v.01M8 21v.01M2 14v.01M4 6v.01M12 8v.01M17 12v.01M12 16v.01M7 12v.01M15 5v.01M9 5v.01M19 17v.01M5 17v.01M12 12v.01",
 };
 
 export type IconName = keyof typeof shapes;

@@ -1,0 +1,829 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#080b13" />
+    <title>Bola Partikel 3D — KimyLab</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        font-family: system-ui, sans-serif;
+        background: #080b13;
+        color: #eef4ff;
+        --muted: #a9b6cd;
+        --line: #a2bae52c;
+        --cyan: #87efff;
+      }
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100dvh;
+      }
+      button {
+        font: inherit;
+      }
+      button:focus-visible,
+      canvas:focus-visible {
+        outline: 2px solid var(--cyan);
+        outline-offset: 3px;
+      }
+      .camera-feed {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transform: scaleX(-1);
+        opacity: 0;
+        pointer-events: none;
+      }
+      body[data-background] .camera-feed {
+        opacity: 0.48;
+      }
+      .studio {
+        isolation: isolate;
+        position: relative;
+        padding: clamp(14px, 3vw, 32px);
+        min-height: 100dvh;
+        display: grid;
+        grid-template-rows: auto minmax(245px, 1fr) auto;
+        gap: 14px;
+        background: radial-gradient(ellipse at 50% 46%, #21214e80, transparent 65%);
+      }
+      body[data-background] .studio {
+        background: linear-gradient(180deg, #080b13d9, #080b1333 50%, #080b13ee);
+      }
+      .studio-header {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 16px;
+      }
+      .label {
+        color: var(--cyan);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin: 0;
+        font-size: 10px;
+        font-weight: 650;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+      }
+      .label svg,
+      button svg {
+        flex: none;
+      }
+      h1 {
+        font-family: Georgia, "Times New Roman", serif;
+        font-weight: 400;
+        font-size: clamp(31px, 6.2vw, 66px);
+        line-height: 1.05;
+        letter-spacing: -0.045em;
+        margin: 7px 0 0;
+      }
+      h1 em {
+        color: #b8b0f5;
+        font-weight: inherit;
+      }
+      .camera-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 7px;
+      }
+      button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        min-height: 36px;
+        padding: 6px 11px;
+        border: 1px solid var(--line);
+        border-radius: 30px;
+        background: #141a29;
+        color: #eef4ff;
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      button:hover:not(:disabled) {
+        border-color: #90def98c;
+      }
+      button:disabled {
+        opacity: 0.55;
+        cursor: default;
+      }
+      #camera {
+        background: #a1eefb;
+        border-color: #caf7ff;
+        color: #092331;
+      }
+      #camera[aria-pressed="true"] {
+        background: #142b34;
+        color: #b1f2ff;
+        border-color: #4ac6dc69;
+      }
+      #background[aria-pressed="true"] {
+        background: #252747;
+        border-color: #a89eff8a;
+      }
+      .stage {
+        position: relative;
+        min-width: 0;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        background:
+          linear-gradient(#86a8df12 1px, transparent 1px) center / 40px 40px,
+          linear-gradient(90deg, #86a8df12 1px, transparent 1px) center / 40px 40px,
+          radial-gradient(ellipse at 50% 55%, #26375d60, #090e1966 85%);
+      }
+      body[data-background] .stage {
+        background: #090e193b;
+      }
+      .stage canvas {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        touch-action: none;
+        border-radius: inherit;
+        cursor: grab;
+      }
+      .stage canvas:active {
+        cursor: grabbing;
+      }
+      .stage-tag {
+        pointer-events: none;
+        position: absolute;
+        z-index: 1;
+        top: 10px;
+        left: 10px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 9px;
+        background: #0e1422dd;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        color: var(--muted);
+        font:
+          10px ui-monospace,
+          monospace;
+        letter-spacing: 0.08em;
+      }
+      .stage-tag i {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--cyan);
+        box-shadow: 0 0 10px var(--cyan);
+      }
+      .readouts {
+        position: absolute;
+        z-index: 1;
+        right: 10px;
+        bottom: 10px;
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        color: #d5e3f9;
+        font-size: 11px;
+      }
+      .readouts > * {
+        padding: 6px 8px;
+        background: #0e1422ed;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+      }
+      #palette {
+        min-height: 29px;
+        font-size: 11px;
+      }
+      #swatch {
+        width: 9px;
+        height: 9px;
+        display: inline-block;
+        background: var(--color, #38e8ff);
+        border-radius: 50%;
+      }
+      .guide {
+        display: grid;
+        gap: 9px;
+      }
+      .controls-list {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 7px;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+      .controls-list li {
+        padding: 8px 10px;
+        background: #121725eb;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+      }
+      .controls-list strong {
+        font-size: 11px;
+        display: block;
+      }
+      .controls-list span {
+        font-size: 10px;
+        color: var(--muted);
+      }
+      .notes {
+        display: flex;
+        gap: 6px 18px;
+        flex-wrap: wrap;
+        justify-content: space-between;
+      }
+      .notes p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 11px;
+        line-height: 1.45;
+      }
+      #status {
+        color: #c6f4ff;
+      }
+      @media (max-width: 530px) {
+        .studio {
+          gap: 10px;
+        }
+        .studio-header {
+          gap: 10px;
+        }
+        .controls-list {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <video class="camera-feed" muted playsinline aria-hidden="true"></video>
+    <main class="studio">
+      <header class="studio-header">
+        <div>
+          <p class="label">
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <path
+                d="M12 2v.01M20 6v.01M22 14v.01M17 21v.01M8 21v.01M2 14v.01M4 6v.01M12 8v.01M17 12v.01M12 16v.01M7 12v.01M15 5v.01M9 5v.01M19 17v.01M5 17v.01M12 12v.01"
+              />
+            </svg>
+            KimyLab / Studio Gestur
+          </p>
+          <h1>Bola <em>Partikel 3D</em></h1>
+        </div>
+        <div class="camera-actions">
+          <button id="camera" type="button" aria-pressed="false">
+            <svg
+              width="15"
+              height="15"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M3 6h13v12H3zM16 10l5-3v10l-5-3" />
+            </svg>
+            <span id="camera-label">Aktifkan kamera</span>
+          </button>
+          <button id="background" type="button" aria-pressed="false" disabled>
+            <svg
+              width="15"
+              height="15"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5" />
+            </svg>
+            Kamera sebagai latar
+          </button>
+        </div>
+      </header>
+      <section class="stage" aria-label="Ruang partikel tiga dimensi">
+        <div class="stage-tag"><i></i> 3.000 PARTIKEL</div>
+        <canvas tabindex="0" aria-label="Bola partikel 3D" aria-describedby="manual"></canvas>
+        <div class="readouts">
+          <span id="charge">Daya 0%</span>
+          <button id="palette" type="button" aria-label="Ganti warna partikel">
+            <i id="swatch"></i> Warna
+          </button>
+        </div>
+      </section>
+      <footer class="guide">
+        <ul class="controls-list" aria-label="Panduan gestur">
+          <li><strong>01 / Satu tangan</strong><span>Geser dan putar bola.</span></li>
+          <li><strong>02 / Cubit dan tahan</strong><span>Isi cincin daya, lalu lepas.</span></li>
+          <li>
+            <strong>03 / Dua tangan</strong
+            ><span>Jauhkan atau dekatkan untuk mengubah ukuran.</span>
+          </li>
+          <li><strong>04 / Jumlah jari</strong><span>Ubah warna dengan 0–5 jari.</span></li>
+        </ul>
+        <div class="notes">
+          <p id="status" role="status">
+            Kamera mati. Video diproses di perangkat dan tidak direkam.
+          </p>
+          <p id="manual">
+            Tanpa kamera: seret atau pakai panah. Tahan klik atau Spasi untuk mengisi daya; gulir
+            atau tekan +/− untuk mengubah ukuran.
+          </p>
+        </div>
+      </footer>
+    </main>
+    <script>
+      "use strict";
+
+      const cdn = "https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4.1675469240/";
+      const canvas = document.querySelector("canvas");
+      const ctx = canvas.getContext("2d");
+      const video = document.querySelector("video");
+      const cameraButton = document.querySelector("#camera");
+      const cameraLabel = document.querySelector("#camera-label");
+      const backgroundButton = document.querySelector("#background");
+      const paletteButton = document.querySelector("#palette");
+      const swatch = document.querySelector("#swatch");
+      const chargeLabel = document.querySelector("#charge");
+      const status = document.querySelector("#status");
+      const colors = [192, 268, 222, 325, 148, 42];
+      const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const clamp = (n, min, max) => Math.min(max, Math.max(min, n));
+      const mix = (a, b, amount) => a + (b - a) * amount;
+      const tau = Math.PI * 2;
+      const chargeTime = 1050;
+      const burstTime = reduceMotion ? 1050 : 1800;
+
+      // Fibonacci spacing spreads the particles evenly over the sphere.
+      const particles = Array.from({ length: 3000 }, (_, i) => {
+        const y = 1 - (2 * (i + 0.5)) / 3000;
+        const r = Math.sqrt(1 - y * y);
+        const theta = i * Math.PI * (3 - Math.sqrt(5));
+        const scatter = i * 2.15484;
+        const reach = 0.27 + (((i * 587) % 997) / 997) * 0.91;
+        return {
+          x: r * Math.cos(theta),
+          y,
+          z: r * Math.sin(theta),
+          dx: Math.cos(scatter) * reach,
+          dy: Math.sin(scatter) * reach,
+        };
+      });
+      let width = 0,
+        height = 0,
+        ratio = 1;
+      let x = 0.5,
+        y = 0.51,
+        targetX = x,
+        targetY = y;
+      let spinX = 0.14,
+        spinY = 0,
+        targetSpinX = 0,
+        targetSpinY = 0,
+        idleSpin = 0;
+      let scale = 1,
+        targetScale = 1,
+        hue = colors[0],
+        colorIndex = 0;
+      let chargeStart = null,
+        chargeSource = "",
+        shownCharge = -1;
+      let burstStart = -Infinity,
+        burstStrength = 0;
+      let pointer = null,
+        handCount = 0,
+        pinch = false;
+      let spanStart = null,
+        scaleStart = 1,
+        lastFingerCount = null,
+        matchingFrames = 0;
+      let stream = null,
+        tracker = null,
+        loader = null,
+        cameraRun = 0,
+        cameraActive = false;
+      let lastFrame = 0;
+
+      function selectColor(index) {
+        colorIndex = index;
+        swatch.style.setProperty("--color", `hsl(${colors[index]} 94% 65%)`);
+      }
+
+      function beginCharge(source) {
+        if (chargeStart !== null) return;
+        chargeStart = performance.now();
+        chargeSource = source;
+      }
+
+      function endCharge(source, released) {
+        if (source !== chargeSource) return;
+        const now = performance.now();
+        const power = clamp((now - chargeStart) / chargeTime, 0, 1);
+        if (released && power >= 0.2) {
+          burstStart = now;
+          burstStrength = 0.48 + power * 0.52;
+        }
+        chargeStart = null;
+        chargeSource = "";
+      }
+
+      function resize() {
+        width = canvas.clientWidth;
+        height = canvas.clientHeight;
+        ratio = Math.min(2, window.devicePixelRatio || 1);
+        canvas.width = Math.max(1, Math.round(width * ratio));
+        canvas.height = Math.max(1, Math.round(height * ratio));
+        ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+      }
+
+      function render(now) {
+        const step = Math.min(35, now - (lastFrame || now));
+        const smooth = 1 - Math.exp(-step / 85);
+        lastFrame = now;
+        if (!reduceMotion) idleSpin += step * (handCount || pointer !== null ? 0.00008 : 0.00024);
+        x = mix(x, targetX, smooth);
+        y = mix(y, targetY, smooth);
+        spinX = mix(spinX, targetSpinX, smooth);
+        spinY = mix(spinY, targetSpinY, smooth);
+        scale = mix(scale, targetScale, smooth);
+        hue = (hue + (((colors[colorIndex] - hue + 540) % 360) - 180) * smooth + 360) % 360;
+        const amount = chargeStart === null ? 0 : clamp((now - chargeStart) / chargeTime, 0, 1);
+        const percent = Math.round(amount * 100);
+        if (shownCharge !== percent) {
+          shownCharge = percent;
+          chargeLabel.textContent = `Daya ${percent}%`;
+        }
+        const time = clamp((now - burstStart) / burstTime, 0, 1);
+        const outward =
+          time < 0.24 ? 1 - (1 - time / 0.24) ** 3 : (1 - (time - 0.24) / 0.76) ** 1.35;
+        const spread = outward * burstStrength * (reduceMotion ? 0.32 : 1);
+        const unit = Math.min(width, height);
+        const radius = unit * 0.305 * scale * (1 - amount * 0.065);
+        const inset = Math.min(0.43, (radius * 0.6) / Math.max(1, width));
+        const topInset = Math.min(0.44, (radius * 0.7 + 21) / Math.max(1, height));
+        const cx = width * clamp(x, inset, 1 - inset);
+        const cy = height * clamp(y, topInset, 1 - topInset);
+        const sy = Math.sin(spinY + idleSpin),
+          cyR = Math.cos(spinY + idleSpin);
+        const sx = Math.sin(spinX),
+          cxR = Math.cos(spinX);
+
+        ctx.clearRect(0, 0, width, height);
+        const glow = ctx.createRadialGradient(cx, cy, 0, cx, cy, Math.max(1, radius * 1.6));
+        glow.addColorStop(0, `hsla(${hue},95%,57%,${0.13 + 0.13 * amount})`);
+        glow.addColorStop(1, `hsla(${hue},95%,57%,0)`);
+        ctx.fillStyle = glow;
+        ctx.fillRect(0, 0, width, height);
+
+        // Group projected particles by depth to keep the canvas draw calls low.
+        const layers = Array.from({ length: 8 }, () => []);
+        for (const p of particles) {
+          const px = p.x * cyR + p.z * sy;
+          const z = p.z * cyR - p.x * sy;
+          const py = p.y * cxR - z * sx;
+          const depth = p.y * sx + z * cxR;
+          const perspective = 1 / (1 - depth * 0.23);
+          const layer = clamp(Math.floor((depth + 1) * 4), 0, 7);
+          const px2 = cx + px * radius * perspective + p.dx * width * spread * 0.84;
+          const py2 = cy + py * radius * perspective + p.dy * height * spread * 0.83;
+          layers[layer].push(px2, py2);
+        }
+        layers.forEach((points, i) => {
+          ctx.beginPath();
+          const dot = Math.max(0.42, Math.min(1.02, unit / 450)) * (0.68 + 0.14 * i);
+          for (let j = 0; j < points.length; j += 2) {
+            ctx.moveTo(points[j] + dot, points[j + 1]);
+            ctx.arc(points[j], points[j + 1], dot, 0, tau);
+          }
+          ctx.fillStyle = `hsla(${hue + (7 - i) * 4},95%,${52 + i * 5}%,${0.36 + i * 0.08})`;
+          ctx.fill();
+        });
+        if (chargeStart !== null && radius > 1) {
+          const ring = Math.min(unit * 0.48, radius * 1.31 + 8);
+          ctx.beginPath();
+          ctx.arc(cx, cy, ring, 0, tau);
+          ctx.strokeStyle = "#b2d5ff45";
+          ctx.lineWidth = 2;
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(cx, cy, ring, -Math.PI / 2, -Math.PI / 2 + amount * tau);
+          ctx.strokeStyle = `hsl(${hue} 98% 76%)`;
+          ctx.lineWidth = 3;
+          ctx.lineCap = "round";
+          ctx.stroke();
+        }
+        requestAnimationFrame(render);
+      }
+
+      const distance = (a, b) =>
+        Math.hypot((a.x - b.x) * (video.videoWidth / video.videoHeight || 1), a.y - b.y);
+      const palmCenter = (p) => ({ x: (p[0].x + p[9].x) / 2, y: (p[0].y + p[9].y) / 2 });
+
+      function fingersUp(p) {
+        return [
+          [4, 3, 2],
+          [8, 6, 5],
+          [12, 10, 9],
+          [16, 14, 13],
+          [20, 18, 17],
+        ].filter(
+          ([tip, joint, base]) =>
+            distance(p[tip], p[base]) > distance(p[joint], p[base]) * 1.38 &&
+            distance(p[tip], p[0]) > distance(p[joint], p[0]) * 1.07,
+        ).length;
+      }
+
+      function report(message) {
+        if (status.textContent !== message) status.textContent = message;
+      }
+
+      function onHands({ multiHandLandmarks: hands = [] }) {
+        handCount = hands.length;
+        if (handCount !== 1) {
+          pinch = false;
+          endCharge("hand", false);
+          lastFingerCount = null;
+          matchingFrames = 0;
+        }
+        if (!handCount) {
+          spanStart = null;
+          report("Kamera aktif. Angkat tangan di depan kamera.");
+          return;
+        }
+        const first = palmCenter(hands[0]);
+        const second = hands[1] ? palmCenter(hands[1]) : null;
+        const pos = second ? { x: (first.x + second.x) / 2, y: (first.y + second.y) / 2 } : first;
+        targetX = 1 - pos.x;
+        targetY = pos.y;
+        if (second) {
+          const span = Math.max(0.08, distance(first, second));
+          if (spanStart === null) {
+            spanStart = span;
+            scaleStart = targetScale;
+          }
+          targetScale = clamp((scaleStart * span) / spanStart, 0.52, 1.5);
+          report("Dua tangan terdeteksi · atur ukuran bola.");
+          return;
+        }
+        spanStart = null;
+        targetSpinY = (targetX - 0.5) * 4;
+        targetSpinX = (targetY - 0.5) * 2.6;
+        const hand = hands[0];
+        const gap = distance(hand[4], hand[8]) / Math.max(0.035, distance(hand[0], hand[9]));
+        const closed = gap < (pinch ? 0.45 : 0.29);
+        if (closed && !pinch) beginCharge("hand");
+        if (!closed && pinch) endCharge("hand", true);
+        pinch = closed;
+        if (!pinch) {
+          const count = fingersUp(hand);
+          matchingFrames = count === lastFingerCount ? matchingFrames + 1 : 1;
+          lastFingerCount = count;
+          if (matchingFrames === 3) selectColor(count);
+        }
+        report(
+          pinch
+            ? "Cubit terdeteksi · lepas untuk menyebarkan partikel."
+            : "Satu tangan terdeteksi · geser, putar, atau ubah warna.",
+        );
+      }
+
+      function loadTracker() {
+        if (window.Hands) return Promise.resolve();
+        if (!loader) {
+          loader = new Promise((resolve, reject) => {
+            const script = document.createElement("script");
+            script.src = `${cdn}hands.js`;
+            script.crossOrigin = "anonymous";
+            script.onload = () => (window.Hands ? resolve() : reject(new Error("model")));
+            script.onerror = () => {
+              script.remove();
+              reject(new Error("model"));
+            };
+            document.head.append(script);
+          }).catch((error) => {
+            loader = null;
+            throw error;
+          });
+        }
+        return loader;
+      }
+
+      function showBackground(enabled) {
+        document.body.toggleAttribute("data-background", enabled);
+        backgroundButton.setAttribute("aria-pressed", String(enabled));
+      }
+
+      function stopCamera(message = "Kamera mati. Video tidak direkam.") {
+        cameraRun++;
+        cameraActive = false;
+        stream?.getTracks().forEach((track) => track.stop());
+        stream = null;
+        video.srcObject = null;
+        tracker = null;
+        handCount = 0;
+        pinch = false;
+        spanStart = null;
+        lastFingerCount = null;
+        matchingFrames = 0;
+        endCharge("hand", false);
+        showBackground(false);
+        backgroundButton.disabled = true;
+        cameraLabel.textContent = "Aktifkan kamera";
+        cameraButton.setAttribute("aria-pressed", "false");
+        report(message);
+      }
+
+      async function startCamera() {
+        if (!navigator.mediaDevices?.getUserMedia) {
+          report(
+            "Kamera membutuhkan HTTPS atau localhost. Gunakan kontrol tanpa kamera jika izin tidak tersedia.",
+          );
+          return;
+        }
+        const run = ++cameraRun;
+        let model;
+        cameraActive = true;
+        cameraLabel.textContent = "Batalkan kamera";
+        report("Meminta akses kamera…");
+        try {
+          const feed = await navigator.mediaDevices.getUserMedia({
+            audio: false,
+            video: { facingMode: "user", width: { ideal: 640 }, height: { ideal: 480 } },
+          });
+          if (run !== cameraRun) {
+            feed.getTracks().forEach((track) => track.stop());
+            return;
+          }
+          stream = feed;
+          feed.getVideoTracks()[0]?.addEventListener("ended", () => {
+            if (run === cameraRun)
+              stopCamera("Kamera terputus. Aktifkan kembali atau gunakan kontrol manual.");
+          });
+          video.srcObject = feed;
+          report("Memuat pelacak tangan MediaPipe…");
+          await Promise.all([video.play(), loadTracker()]);
+          if (run !== cameraRun) return;
+          model = new window.Hands({ locateFile: (file) => cdn + file });
+          model.setOptions({
+            maxNumHands: 2,
+            modelComplexity: 0,
+            minDetectionConfidence: 0.62,
+            minTrackingConfidence: 0.6,
+          });
+          model.onResults((results) => {
+            if (run === cameraRun) onHands(results);
+          });
+          await model.initialize();
+          if (run !== cameraRun) return;
+          tracker = model;
+          cameraLabel.textContent = "Matikan kamera";
+          cameraButton.setAttribute("aria-pressed", "true");
+          backgroundButton.disabled = false;
+          report("Kamera aktif. Angkat tangan di depan kamera.");
+          let lastVideoTime = -1;
+          // Await each inference so video processing never queues frames.
+          while (run === cameraRun && tracker === model) {
+            if (!document.hidden && video.readyState >= 2 && video.currentTime !== lastVideoTime) {
+              lastVideoTime = video.currentTime;
+              await model.send({ image: video });
+            }
+            await new Promise((resolve) => setTimeout(resolve, document.hidden ? 200 : 30));
+          }
+        } catch (error) {
+          if (run === cameraRun) {
+            const messages = {
+              NotAllowedError:
+                "Izin kamera ditolak. Izinkan akses atau buka fitur ini di tab baru.",
+              NotFoundError: "Kamera tidak ditemukan. Kamu tetap bisa memakai kontrol manual.",
+              NotReadableError: "Kamera sedang dipakai atau tidak dapat dibuka.",
+            };
+            stopCamera(
+              messages[error.name] ??
+                "Kamera atau MediaPipe gagal dimuat. Coba lagi atau gunakan kontrol manual.",
+            );
+          }
+        } finally {
+          if (model) await model.close().catch(() => {});
+        }
+      }
+
+      function aim(event) {
+        const rect = canvas.getBoundingClientRect();
+        targetX = clamp((event.clientX - rect.left) / rect.width, 0, 1);
+        targetY = clamp((event.clientY - rect.top) / rect.height, 0, 1);
+        targetSpinY = (targetX - 0.5) * 4;
+        targetSpinX = (targetY - 0.5) * 2.6;
+      }
+
+      cameraButton.addEventListener("click", () =>
+        cameraActive ? stopCamera() : void startCamera(),
+      );
+      backgroundButton.addEventListener("click", () =>
+        showBackground(!document.body.hasAttribute("data-background")),
+      );
+      paletteButton.addEventListener("click", () => selectColor((colorIndex + 1) % colors.length));
+      canvas.addEventListener("pointerdown", (event) => {
+        if (event.button !== 0 || pointer !== null || handCount) return;
+        pointer = event.pointerId;
+        canvas.setPointerCapture(pointer);
+        canvas.focus();
+        aim(event);
+        beginCharge("pointer");
+      });
+      canvas.addEventListener("pointermove", (event) => {
+        if (pointer === event.pointerId) aim(event);
+      });
+      for (const type of ["pointerup", "pointercancel", "lostpointercapture"]) {
+        canvas.addEventListener(type, (event) => {
+          if (pointer !== event.pointerId) return;
+          pointer = null;
+          endCharge("pointer", type === "pointerup");
+        });
+      }
+      canvas.addEventListener(
+        "wheel",
+        (event) => {
+          if (event.ctrlKey) return;
+          event.preventDefault();
+          targetScale = clamp(targetScale * (event.deltaY < 0 ? 1.07 : 0.93), 0.52, 1.5);
+        },
+        { passive: false },
+      );
+      canvas.addEventListener("keydown", (event) => {
+        switch (event.key) {
+          case "ArrowLeft":
+            targetX = clamp(targetX - 0.04, 0, 1);
+            targetSpinY -= 0.2;
+            break;
+          case "ArrowRight":
+            targetX = clamp(targetX + 0.04, 0, 1);
+            targetSpinY += 0.2;
+            break;
+          case "ArrowUp":
+            targetY = clamp(targetY - 0.04, 0, 1);
+            targetSpinX -= 0.15;
+            break;
+          case "ArrowDown":
+            targetY = clamp(targetY + 0.04, 0, 1);
+            targetSpinX += 0.15;
+            break;
+          case "+":
+          case "=":
+            targetScale = clamp(targetScale + 0.08, 0.52, 1.5);
+            break;
+          case "-":
+            targetScale = clamp(targetScale - 0.08, 0.52, 1.5);
+            break;
+          case " ":
+            if (!event.repeat) beginCharge("keyboard");
+            break;
+          default:
+            return;
+        }
+        event.preventDefault();
+      });
+      canvas.addEventListener("keyup", (event) => {
+        if (event.key === " ") {
+          event.preventDefault();
+          endCharge("keyboard", true);
+        }
+      });
+      canvas.addEventListener("blur", () => endCharge("keyboard", false));
+      window.addEventListener("pagehide", () => stopCamera());
+
+      if (ctx) {
+        resize();
+        new ResizeObserver(resize).observe(canvas);
+        requestAnimationFrame(render);
+      } else {
+        report("Peramban ini tidak mendukung kanvas partikel.");
+        cameraButton.disabled = true;
+        paletteButton.disabled = true;
+      }
+    </script>
+  </body>
+</html>
