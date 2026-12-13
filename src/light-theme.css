@@ -186,8 +186,8 @@
     .bottom-card {
       border-color: #e5dff0;
       background:
-        radial-gradient(ellipse at 64% 100%, #e8dcff8a, transparent 70%),
-        radial-gradient(ellipse at 9% 85%, #fae0cc92, transparent 62%), #fcfaff;
+        radial-gradient(ellipse at 14% 100%, #9d8df14d, transparent 68%),
+        radial-gradient(ellipse at 87% 82%, #38e8ff40, transparent 65%), #fcfaff;
     }
 
     .lab-window,
