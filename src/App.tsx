@@ -741,7 +741,7 @@ export default function App() {
           <div className="hero-content">
             <p className="announcement">
               <span>
-                <strong>KimyLab;</strong> Virtual Lab Kimia Interaktif
+                <strong>KimyLab</strong> Virtual Lab Kimia Interaktif
               </span>
             </p>
             <h1 id="hero-title">
