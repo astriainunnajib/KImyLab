@@ -1,5 +1,6 @@
 @import url("https://fonts.googleapis.com/css2?family=Quicksand:wght@400..700&display=swap");
 @import "tailwindcss";
+@import "./light-theme.css";
 
 :root {
   color-scheme: dark;
@@ -246,6 +247,15 @@
   color: var(--ice);
   border-color: var(--line);
   background: #163047;
+}
+.theme-toggle {
+  width: 37px;
+  height: 37px;
+  flex: 0 0 auto;
+  border-color: var(--line);
+  border-radius: 50%;
+  background: #101622;
+  color: #bce8fb;
 }
 
 .hero {
@@ -1745,6 +1755,9 @@ body:has(.dialog[open]) {
 .reference-list code,
 .history-list code {
   color: #aeedff;
+}
+.reference-list .reference-reagent {
+  color: var(--reagent);
 }
 .reference-list dt {
   color: #e6f5ff;

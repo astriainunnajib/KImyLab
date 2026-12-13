@@ -1,4 +1,12 @@
-import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
+import {
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type FormEvent,
+  type ReactNode,
+} from "react";
 import Icon, { type IconName } from "./Icon";
 import Lab, { SafetyPanel, Telemetry, useLab, type LabPage } from "./Lab";
 import { experiments, reagents, type Experiment } from "./chemistry";
@@ -163,6 +171,19 @@ function Brand() {
   );
 }
 
+type Theme = "light" | "dark";
+const themeKey = "kimylab-theme";
+
+function getInitialTheme(): Theme {
+  try {
+    const saved = sessionStorage.getItem(themeKey);
+    if (saved === "light" || saved === "dark") return saved;
+  } catch {
+    // The theme still works when the browser blocks storage.
+  }
+  return window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+}
+
 function Modal({
   title,
   close,
@@ -223,12 +244,32 @@ function Modal({
 
 export default function App() {
   const model = useLab();
+  const [theme, setTheme] = useState(getInitialTheme);
   const [full, setFull] = useState(false);
   const [page, setPage] = useState<Page | null>(null);
   const [highlight, setHighlight] = useState<number>();
   const [simMenu, setSimMenu] = useState(false);
   const [mobile, setMobile] = useState(false);
   const [guestName, setGuestName] = useState("Raka Pratama");
+
+  useLayoutEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    document
+      .querySelector('meta[name="theme-color"]')
+      ?.setAttribute("content", theme === "light" ? "#ffffff" : "#06080e");
+  }, [theme]);
+
+  const themeLabel = theme === "dark" ? "Aktifkan tema terang" : "Aktifkan tema gelap";
+
+  function toggleTheme() {
+    const next = theme === "dark" ? "light" : "dark";
+    setTheme(next);
+    try {
+      sessionStorage.setItem(themeKey, next);
+    } catch {
+      // Storage is optional; the setting still applies to this page.
+    }
+  }
 
   function openPage(next: Page, featured?: number) {
     setPage(next);
@@ -369,7 +410,12 @@ export default function App() {
             <ul className="reference-list">
               {reagents.map((item) => (
                 <li key={item.id}>
-                  <code style={{ color: item.color }}>{item.formula}</code>
+                  <code
+                    className="reference-reagent"
+                    style={{ "--reagent": item.color } as CSSProperties}
+                  >
+                    {item.formula}
+                  </code>
                   <span>{item.name}</span>
                 </li>
               ))}
@@ -650,6 +696,15 @@ export default function App() {
             </button>
           </nav>
           <div className="nav-actions">
+            <button
+              type="button"
+              className="theme-toggle icon-button"
+              aria-label={themeLabel}
+              title={themeLabel}
+              onClick={toggleTheme}
+            >
+              <Icon name={theme === "dark" ? "sun" : "moon"} size={18} />
+            </button>
             <button className="nav-link login" onClick={() => openPage("masuk")}>
               Masuk
             </button>

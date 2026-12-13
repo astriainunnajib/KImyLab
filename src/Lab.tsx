@@ -172,13 +172,13 @@ function Chart({ model }: { model: Model }) {
     >
       <defs>
         <linearGradient id={id} x2="0" y2="1">
-          <stop stopColor="#38e8ff" stopOpacity=".36" />
-          <stop offset="1" stopColor="#38e8ff" stopOpacity="0" />
+          <stop stopColor="var(--chart-accent, #49e4fa)" stopOpacity=".36" />
+          <stop offset="1" stopColor="var(--chart-accent, #49e4fa)" stopOpacity="0" />
         </linearGradient>
       </defs>
       <path
         d="M0 14h164M0 32h164M0 50h164M0 68h164M0 14v54m41-54v54m41-54v54m41-54v54m41-54v54"
-        stroke="#28465a"
+        stroke="var(--chart-grid, #28465a)"
         opacity=".48"
         strokeDasharray="2 3"
       />
@@ -188,7 +188,7 @@ function Chart({ model }: { model: Model }) {
           <polyline
             points={points}
             fill="none"
-            stroke="#49e4fa"
+            stroke="var(--chart-accent, #49e4fa)"
             strokeWidth="1.6"
             strokeLinejoin="round"
           />

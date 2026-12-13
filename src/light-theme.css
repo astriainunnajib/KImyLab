@@ -1,0 +1,440 @@
+@media screen {
+  :root[data-theme="light"] {
+    color-scheme: light;
+    --bg: #fff;
+    --surface: #f7f7fb;
+    --cyan: #07657b;
+    --ice: #182333;
+    --muted: #52596a;
+    --dim: #626979;
+    --line: #dce2ea;
+    --tint: #eff4fb;
+    --accent-wash: #e9f4fa;
+    --accent-line: #abcbdc;
+
+    body {
+      color: var(--ice);
+    }
+    ::selection {
+      background: #dcd7f8;
+      color: var(--ice);
+    }
+
+    .site-header {
+      background: linear-gradient(180deg, #fffffff7, #ffffffeb 65%, #ffffff00);
+    }
+    .brand-wordmark {
+      filter: brightness(0.46) saturate(1.55);
+    }
+    .brand-mascot {
+      filter: drop-shadow(0 2px 6px #7093b84d);
+    }
+    .main-nav,
+    .sim-menu {
+      background: #fcfcfef5;
+      border-color: var(--line);
+      box-shadow:
+        0 7px 28px #232a4410,
+        inset 0 1px #fff;
+    }
+    .nav-link,
+    .sim-menu button,
+    .icon-button {
+      color: var(--muted);
+    }
+    .nav-link:hover,
+    .nav-link[aria-expanded="true"],
+    .sim-menu button:hover,
+    .icon-button:hover {
+      color: var(--ice);
+      background: #eeedf5;
+    }
+    .theme-toggle {
+      background: #fff;
+      color: #514777;
+      box-shadow: 0 2px 7px #332c5510;
+    }
+    .button-primary {
+      border-color: #1b1a21;
+      background: #19181d;
+      color: #fff;
+      box-shadow: 0 5px 16px #2b22481c;
+    }
+    .button-primary:hover {
+      background: #30293d;
+      box-shadow: 0 7px 22px #42355d32;
+    }
+    .button-secondary {
+      color: var(--muted);
+      border-color: #dcdce4;
+      background: #ffffffb3;
+    }
+    .button-secondary:hover {
+      border-color: #c2bad6;
+      background: #faf8ff;
+    }
+
+    .hero-grid {
+      background-image:
+        linear-gradient(#857b9b11 1px, transparent 1px),
+        linear-gradient(90deg, #857b9b11 1px, transparent 1px);
+      opacity: 0.42;
+    }
+    .hero-decoration {
+      opacity: 0.28;
+    }
+    .announcement {
+      color: var(--muted);
+      border-color: #e6e2ed;
+      background: #ffffffc9;
+    }
+    .announcement:hover {
+      background: #faf7ff;
+      border-color: #d3c9e4;
+    }
+    .announcement strong,
+    .announcement svg {
+      color: #5a4883;
+    }
+    .status-dot {
+      background: #368a9e;
+      box-shadow: 0 0 8px #68bfcd75;
+    }
+    .hero h1 {
+      color: #15141a;
+    }
+    .hero h1 em {
+      color: #655d73;
+      font-style: italic;
+      background: none;
+      -webkit-text-fill-color: currentColor;
+      filter: none;
+    }
+    .hero-description {
+      color: var(--muted);
+    }
+    .topic-label,
+    .topics button,
+    .showcase-label,
+    .showcase-label span + span,
+    .showcase-note {
+      color: var(--dim);
+    }
+    .topics button:hover {
+      color: var(--cyan);
+    }
+    .horizon-glow {
+      top: -210px;
+      height: 490px;
+      background:
+        radial-gradient(ellipse 27% 35% at 50% 53%, #b59aea82, transparent 100%),
+        radial-gradient(ellipse 36% 31% at 32% 55%, #efbd9982, transparent 100%),
+        radial-gradient(ellipse 34% 34% at 69% 57%, #f2d1b779, transparent 100%),
+        radial-gradient(ellipse 39% 35% at 61% 44%, #d0c3f571, transparent 100%);
+      filter: blur(48px);
+    }
+
+    .feature-section {
+      border-top-color: #e4deed;
+      background: radial-gradient(ellipse at 50% 0%, #f5f0ff, transparent 480px), #faf9fc;
+    }
+    .feature-row,
+    .feature-row:last-child,
+    .site-footer,
+    .footer-bottom {
+      border-color: #e4e1eb;
+    }
+    .feature-heading h2 span,
+    .row-description p,
+    .feature-card > span:last-child,
+    .bottom-card p,
+    .footer-brand p,
+    .footer-column button,
+    .footer-bottom {
+      color: var(--muted);
+    }
+    .row-description h3,
+    .footer-column h3 {
+      color: var(--ice);
+    }
+    .eyebrow,
+    .row-number,
+    .text-button {
+      color: #5d4b83;
+    }
+    .text-button:hover {
+      color: #382657;
+    }
+    .feature-card {
+      --tone: #1f7385;
+      border-color: #e6e3ed;
+      background:
+        radial-gradient(
+          ellipse 180px 100px at 0 0,
+          color-mix(in srgb, var(--tone) 7%, transparent),
+          transparent
+        ),
+        #fff;
+      box-shadow: 0 3px 12px #30244708;
+    }
+    .feature-card.tone-1 {
+      --tone: #7456a4;
+    }
+    .feature-card.tone-2 {
+      --tone: #406399;
+    }
+    .feature-card:hover {
+      border-color: #c8bbdf;
+      box-shadow: 0 9px 26px #6a559222;
+    }
+    .feature-arrow {
+      color: #6e6684;
+    }
+    .bottom-card {
+      border-color: #e5dff0;
+      background:
+        radial-gradient(ellipse at 64% 100%, #e8dcff8a, transparent 70%),
+        radial-gradient(ellipse at 9% 85%, #fae0cc92, transparent 62%), #fcfaff;
+    }
+
+    .lab-window,
+    .back-panel {
+      background: #fff;
+      border-color: var(--accent-line);
+      box-shadow:
+        0 18px 45px #42416222,
+        0 1px 8px #42607c15;
+    }
+    .window-bar,
+    .lab-sidebar,
+    .lab-summary {
+      background: #f3f6fb;
+      border-color: var(--line);
+    }
+    .window-address {
+      background: #fff;
+      border-color: var(--line);
+      color: var(--muted);
+    }
+    .back-heading strong,
+    .lab-logo,
+    .student strong,
+    .config-card strong,
+    .reaction-summary dd,
+    .reagent-info strong {
+      color: var(--ice);
+    }
+    .back-heading small,
+    .back-label,
+    .ph-labels,
+    .chart-time,
+    .stage-log,
+    .lab-caption,
+    .lab-sidebar nav button,
+    .student small,
+    .lab-tabs button,
+    .reagent-info small,
+    .parameters label,
+    .config-card small,
+    .mode-label,
+    .reaction-summary dt,
+    .inline-reset {
+      color: var(--muted);
+    }
+    .sim-menu button svg,
+    .button-secondary svg,
+    .back-icon,
+    .showcase-note svg,
+    .ph-number,
+    .ph-number small,
+    .chart-heading span,
+    .sensor-foot,
+    .equation,
+    .window-address svg,
+    .window-address span,
+    .work-title .lab-caption,
+    .tool-heading span,
+    .parameters output,
+    .lab-summary > .lab-caption,
+    .config-card code {
+      color: var(--cyan);
+    }
+    .back-icon {
+      background: var(--accent-wash);
+      border-color: var(--accent-line);
+    }
+    .safety-icon {
+      color: #604a91;
+      background: #f0ebfb;
+      border-color: #ddd3ee;
+    }
+    .back-rule {
+      background: var(--line);
+    }
+    .ph-number {
+      text-shadow: none;
+    }
+    .ph-track i {
+      border: 1px solid #24677d;
+      box-shadow: 0 0 4px #28546957;
+    }
+    .temperature-chart {
+      --chart-accent: #16778e;
+      --chart-grid: #a2b7c7;
+    }
+    .safe-badge,
+    .online {
+      color: #176651;
+      border-color: #b6d9cf;
+      background: #eaf7f2;
+    }
+    .sensor-foot .status-dot,
+    .safe-badge .status-dot,
+    .online .status-dot {
+      background: #23846c;
+      box-shadow: 0 0 7px #39957b40;
+    }
+    .stage-log li > span {
+      background: var(--tint);
+      color: var(--muted);
+    }
+    .stage-log li > .done {
+      background: #e6f4ed;
+      color: #19674e;
+    }
+    .reset-button {
+      color: #963e54;
+      border-color: #ebc5ce;
+      background: #fff2f4;
+    }
+    .reset-button:hover {
+      background: #fbe3ea;
+    }
+    .lab-sidebar nav button.active,
+    .lab-sidebar nav button:hover,
+    .lab-tabs button[aria-pressed="true"],
+    .lab-tabs button:hover,
+    .new-experiment {
+      color: var(--cyan);
+      border-color: var(--accent-line);
+      background: var(--accent-wash);
+    }
+    .student > span {
+      color: #4d3c77;
+      background: #e7def9;
+    }
+    .lab-work {
+      background: radial-gradient(ellipse at 82% 70%, #e7f2fb78, transparent 74%), #fff;
+    }
+    .lab-tabs,
+    .student {
+      border-color: var(--line);
+    }
+    .reagent,
+    .config-card,
+    .reaction-summary,
+    .mode-label select {
+      background: #fff;
+      border-color: var(--line);
+    }
+    .mode-label select {
+      color: var(--ice);
+    }
+    .reagent[aria-pressed="true"],
+    .reagent:hover {
+      background: color-mix(in srgb, var(--reagent) 15%, white);
+      border-color: color-mix(in srgb, var(--reagent) 55%, #51657d);
+      box-shadow: none;
+    }
+    .reagent-icon,
+    .reference-list .reference-reagent {
+      color: color-mix(in srgb, var(--reagent) 42%, #29425d);
+    }
+    .parameters input {
+      accent-color: #297c95;
+    }
+    .run-button {
+      color: #fff;
+      border-color: #145d72;
+      background: linear-gradient(105deg, #165f73, #235782);
+      box-shadow: 0 3px 11px #27668638;
+    }
+    .reaction-summary p {
+      color: #226755;
+      border-color: var(--line);
+    }
+    .lab-notice,
+    .inline-reset:hover {
+      color: #963e54;
+    }
+    /* Keep the glass and liquid legible on a dark instrument canvas. */
+    .flask-stage .status-dot {
+      background: #64edff;
+    }
+
+    .dialog {
+      color: var(--ice);
+      background: #fff;
+      border-color: var(--line);
+      box-shadow: 0 24px 80px #232c4945;
+    }
+    .dialog::backdrop {
+      background: #33344859;
+    }
+    .dialog-close,
+    .module-list button,
+    .question-list details,
+    .reference-list > *,
+    .history-list article,
+    .guest-form input,
+    .full-presets button {
+      background: var(--surface);
+      border-color: var(--line);
+    }
+    .dialog-content,
+    .simulation-note,
+    .full-presets button {
+      color: var(--muted);
+    }
+    .dialog-content strong,
+    .module-list button strong,
+    .history-list strong,
+    .reference-list dt,
+    .guest-form label,
+    .question-list summary,
+    .element-detail h3 {
+      color: var(--ice);
+    }
+    .module-number,
+    .period-grid button,
+    .element-detail > span {
+      color: var(--cyan);
+      background: var(--accent-wash);
+      border-color: var(--accent-line);
+    }
+    .module-list button:hover,
+    .module-list button.highlight,
+    .period-grid button:hover,
+    .period-grid button[aria-pressed="true"],
+    .full-presets button:hover,
+    .full-presets button[aria-pressed="true"] {
+      color: var(--cyan);
+      background: #e0eff8;
+      border-color: #7daabd;
+    }
+    .module-list button small,
+    .module-list button svg,
+    .guide-steps li::marker,
+    .reference-list code,
+    .reference-list svg,
+    .feature-checklist svg,
+    .history-list code,
+    .report-chart,
+    .element-detail code {
+      color: var(--cyan);
+    }
+    .period-grid button small {
+      color: var(--muted);
+    }
+  }
+}
