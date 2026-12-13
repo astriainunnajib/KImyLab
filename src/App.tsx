@@ -436,7 +436,7 @@ export default function App() {
                             stroke="currentColor"
                             opacity=".34"
                           />
-                          <g fill="currentColor" fontSize="8" fontFamily="monospace">
+                          <g fill="currentColor" fontSize="8">
                             <text x="2" y="8">
                               14
                             </text>

@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@300..800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Quicksand:wght@400..700&display=swap");
 @import "tailwindcss";
 
 :root {
@@ -10,7 +10,7 @@
   --muted: #9aa8be;
   --dim: #74859e;
   --line: rgba(110, 171, 218, 0.17);
-  --mono: "JetBrains Mono", monospace;
+  --font-rounded: "Quicksand", ui-rounded, "Century Gothic", sans-serif;
 }
 
 @layer base {
@@ -23,7 +23,8 @@
   body {
     background: var(--bg);
     color: #f5f8ff;
-    font-family: "Outfit", "Century Gothic", sans-serif;
+    font-family: var(--font-rounded);
+    font-weight: 500;
   }
   button {
     cursor: pointer;
@@ -32,7 +33,8 @@
     cursor: wait;
   }
   code {
-    font-family: var(--mono);
+    font-family: inherit;
+    font-weight: 650;
   }
   ::selection {
     background: #38e8ff;
@@ -184,7 +186,7 @@
   gap: 10px;
   border-radius: 100px;
   padding: 0 21px;
-  font-weight: 800;
+  font-weight: 700;
   font-size: 13px;
   white-space: nowrap;
   transition:
@@ -330,7 +332,7 @@
 .hero-cross {
   position: absolute;
   color: #709ec982;
-  font: 17px var(--mono);
+  font-size: 17px;
 }
 .cross-one {
   left: 8.5%;
@@ -393,7 +395,7 @@
   margin: 23px 0 20px;
   color: white;
   font-size: clamp(52px, 6.1vw, 89px);
-  font-weight: 650;
+  font-weight: 700;
   line-height: 1.06;
   letter-spacing: -0.045em;
 }
@@ -401,7 +403,8 @@
   display: inline-block;
   padding: 1px 0.09em 0.085em 0;
   font-size: 0.77em;
-  font-weight: 300;
+  font-style: normal;
+  font-weight: 500;
   line-height: 1.14;
   letter-spacing: -0.043em;
   color: #77dffa;
@@ -435,8 +438,9 @@
   justify-content: center;
   gap: 11px;
   color: #8295b2;
-  font: 500 10px var(--mono);
-  letter-spacing: 0.14em;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
 }
 .topic-label > span {
   width: 23px;
@@ -496,8 +500,9 @@
   justify-content: space-between;
   gap: 10px;
   color: #a3cde5;
-  font: 500 10px var(--mono);
-  letter-spacing: 0.11em;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
 }
 .showcase-label span {
   display: flex;
@@ -573,7 +578,7 @@
 .back-heading strong {
   color: #ebf6ff;
   font-size: 11px;
-  font-weight: 800;
+  font-weight: 700;
 }
 .back-heading small {
   color: #8da4c2;
@@ -602,11 +607,14 @@
 }
 .back-label {
   color: #8199b8;
-  font: 500 9px var(--mono);
+  font-size: 10px;
+  font-weight: 700;
   letter-spacing: 0.1em;
 }
 .ph-number {
-  font: 500 31px/1.55 var(--mono);
+  font-size: 31px;
+  font-weight: 700;
+  line-height: 1.55;
   color: #bdf7ff;
   text-shadow: 0 0 19px #38e8ff6a;
 }
@@ -637,7 +645,7 @@
   justify-content: space-between;
   color: #8598b4;
   margin-top: 6px;
-  font: 8px var(--mono);
+  font-size: 9px;
 }
 .chart-heading {
   display: flex;
@@ -648,7 +656,8 @@
 }
 .chart-heading span {
   color: #7feafa;
-  font: 9px var(--mono);
+  font-size: 10px;
+  font-weight: 700;
 }
 .temperature-chart {
   width: 100%;
@@ -662,7 +671,8 @@
   align-items: center;
   gap: 7px;
   color: #84adc4;
-  font: 8px var(--mono);
+  font-size: 9px;
+  font-weight: 600;
   margin-top: 15px;
 }
 .sensor-foot .status-dot,
@@ -687,7 +697,9 @@
 .equation {
   color: #b9eeff;
   margin-top: 7px;
-  font: 500 10px/1.7 var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.7;
   overflow-wrap: anywhere;
 }
 .stage-log {
@@ -710,7 +722,8 @@
   height: 15px;
   border-radius: 4px;
   background: #202c3f;
-  font: 8px var(--mono);
+  font-size: 9px;
+  font-weight: 700;
   color: #a2adc5;
 }
 .stage-log li > .done {
@@ -785,7 +798,8 @@
   border: 1px solid #6489b727;
   border-radius: 5px;
   padding: 2px 27px;
-  font: 9px var(--mono);
+  font-size: 10px;
+  font-weight: 600;
   white-space: nowrap;
 }
 .window-address svg,
@@ -827,7 +841,8 @@
   display: flex;
   align-items: center;
   gap: 5px;
-  font: 500 9px var(--mono);
+  font-size: 10px;
+  font-weight: 700;
   letter-spacing: 0.075em;
   color: #8a9fbe;
 }
@@ -901,7 +916,8 @@
   border-radius: 50%;
   background: #283a61;
   color: #d5e5ff;
-  font: 600 9px var(--mono);
+  font-size: 10px;
+  font-weight: 700;
 }
 .student > div {
   min-width: 0;
@@ -939,12 +955,13 @@
 .work-title h2 {
   font-size: 19px;
   letter-spacing: -0.04em;
-  font-weight: 800;
+  font-weight: 700;
   margin-top: 4px;
 }
 .online {
   color: #a6f4dc;
-  font: 8px var(--mono);
+  font-size: 9px;
+  font-weight: 650;
   border: 1px solid #5decc22d;
   background: #5decc211;
   padding: 4px 7px;
@@ -1003,7 +1020,8 @@
 }
 .tool-heading span {
   color: #93c9df;
-  font: 8px var(--mono);
+  font-size: 9px;
+  font-weight: 650;
   white-space: nowrap;
 }
 .reagent-grid {
@@ -1052,7 +1070,8 @@
 }
 .reagent-info strong {
   color: #e7f5ff;
-  font: 600 clamp(7px, 0.78vw, 10px) var(--mono);
+  font-size: clamp(8px, 0.78vw, 10px);
+  font-weight: 700;
 }
 .reagent-info small {
   font-size: 7px;
@@ -1079,7 +1098,8 @@
 }
 .parameters output {
   color: #9eeaff;
-  font: 9px var(--mono);
+  font-size: 10px;
+  font-weight: 700;
 }
 .parameters input {
   width: 100%;
@@ -1111,7 +1131,8 @@
   gap: 3px;
   padding: 8px 6px;
   color: #9db6d0;
-  font: 500 7px var(--mono);
+  font-size: 8px;
+  font-weight: 650;
   letter-spacing: 0.04em;
 }
 .flask-caption span,
@@ -1137,6 +1158,14 @@
 .flask-data b {
   color: #bef4ff;
   font-weight: 600;
+}
+.ph-number,
+.chart-heading span,
+.chart-time,
+.parameters output,
+.flask-data,
+.report-chart {
+  font-variant-numeric: tabular-nums;
 }
 .flask-data svg {
   color: #7bd4ee;
@@ -1268,7 +1297,7 @@
   border: 1px solid #a8f6ff;
   border-radius: 6px;
   font-size: 10px;
-  font-weight: 800;
+  font-weight: 700;
   box-shadow: 0 0 15px #38e8ff2c;
 }
 .run-button:hover {
@@ -1359,15 +1388,16 @@
   align-items: center;
   gap: 8px;
   color: #89d8ef;
-  font: 500 10px var(--mono);
-  letter-spacing: 0.125em;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
 }
 .feature-heading h2,
 .bottom-card h2 {
   margin-top: 13px;
   font-size: clamp(30px, 3.45vw, 50px);
-  font-weight: 550;
-  letter-spacing: -0.048em;
+  font-weight: 650;
+  letter-spacing: -0.045em;
   line-height: 1.18;
 }
 .feature-heading h2 span {
@@ -1382,7 +1412,7 @@
   color: #a2ebfa;
   white-space: nowrap;
   font-size: 12px;
-  font-weight: 800;
+  font-weight: 700;
 }
 .text-button:hover {
   color: #fff;
@@ -1405,8 +1435,9 @@
 }
 .row-number {
   color: #72a9c8;
-  font: 10px var(--mono);
-  letter-spacing: 0.12em;
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: 0.08em;
 }
 .row-description h3 {
   margin: 10px 0 5px;
@@ -1545,8 +1576,8 @@
 .footer-column h3 {
   margin: 5px 0 3px;
   color: #edf5ff;
-  font-size: 12px;
-  font-weight: 800;
+  font-size: 13px;
+  font-weight: 700;
 }
 .footer-column button {
   text-align: left;
@@ -1608,7 +1639,7 @@ body:has(.dialog[open]) {
 .dialog-header h2 {
   margin-top: 6px;
   font-size: clamp(23px, 4vw, 36px);
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: -0.05em;
 }
 .dialog-close {
@@ -1654,7 +1685,8 @@ body:has(.dialog[open]) {
   background: #142c42;
 }
 .module-number {
-  font: 11px var(--mono);
+  font-size: 12px;
+  font-weight: 700;
   color: #9aeaff;
   padding: 8px;
   border-radius: 7px;
@@ -1673,7 +1705,8 @@ body:has(.dialog[open]) {
   color: #a1e9fb;
 }
 .module-list button small {
-  font: 10px var(--mono);
+  font-size: 11px;
+  font-weight: 650;
 }
 .module-list button > span:nth-child(2) > span {
   font-size: 11px;
@@ -1689,7 +1722,7 @@ body:has(.dialog[open]) {
 }
 .guide-steps li::marker {
   color: #9aeaff;
-  font-family: var(--mono);
+  font-weight: 700;
 }
 .reference-list,
 .feature-checklist {
@@ -1795,7 +1828,8 @@ body:has(.dialog[open]) {
   background: #152e46;
   color: #dcf7ff;
   min-height: 34px;
-  font: 600 11px var(--mono);
+  font-size: 12px;
+  font-weight: 700;
 }
 .period-grid button small {
   display: block;
@@ -1825,10 +1859,11 @@ body:has(.dialog[open]) {
   border-radius: 7px;
   background: #152e46;
   color: #baf6ff;
-  font: 600 21px var(--mono);
+  font-size: 21px;
+  font-weight: 700;
 }
 .element-detail h3 {
-  font-weight: 800;
+  font-weight: 700;
   color: #ecf7ff;
 }
 .element-detail code {
