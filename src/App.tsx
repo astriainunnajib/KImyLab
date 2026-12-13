@@ -739,12 +739,11 @@ export default function App() {
             <span className="hero-cross cross-two">+</span>
           </div>
           <div className="hero-content">
-            <button className="announcement" onClick={() => openPage("sekolah")}>
-              <i className="status-dot" />
-              <strong>KimyLab v2.0</strong>
-              <span className="announcement-divider" />
-              Gratis untuk Pelajar &amp; Guru <Icon name="arrow" size={15} />
-            </button>
+            <p className="announcement">
+              <span>
+                <strong>KimyLab;</strong> Virtual Lab Kimia Interaktif
+              </span>
+            </p>
             <h1 id="hero-title">
               Seru Bereaksi,
               <br />

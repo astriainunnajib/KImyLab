@@ -88,12 +88,7 @@
       border-color: #e6e2ed;
       background: #ffffffc9;
     }
-    .announcement:hover {
-      background: #faf7ff;
-      border-color: #d3c9e4;
-    }
-    .announcement strong,
-    .announcement svg {
+    .announcement strong {
       color: #5a4883;
     }
     .status-dot {
